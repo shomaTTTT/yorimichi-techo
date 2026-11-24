@@ -203,6 +203,8 @@ a:focus-visible, .menu-check:focus-visible + .menu-btn {
 /* フッター：濃い背景に、明るい小さな文字 */
 footer { background-color: var(--text); color: var(--base); font-size: .85rem; padding-top: var(--s3); padding-bottom: var(--s3); }
 footer a { color: var(--base); }
+/* フッターのリンク：横に並べる。押しやすいように、リンク同士の間をあける。© との間は --s2 */
+.footer-nav { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); margin-bottom: var(--s2); }
 
 /* ---- 7. スマホ（700px以下）：1列にして、メニューをハンバーガーに ---- */
 @media (max-width: 700px) {
