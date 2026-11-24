@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>よりみち手帖｜映画・音楽・カフェで過ごす、休日のすすめ</title>
+  <!-- 見出し用のフォント（Google Fonts の Shippori Mincho）。太さは700の1つだけ読み込む -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
+  <!-- 自分のCSSは、フォントのあと -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 設計図（上から順）：①ロゴとメニュー ②最初の画面 ③3つの寄り道（＋写真） ④このサイトについて ⑤寄り道のしかた ⑥フッター -->
+
+  <!-- ① ロゴとメニュー -->
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html">よりみち手帖</a>
+      <!-- ハンバーガーメニュー：スマホ幅（700px以下）のときだけ「☰ メニュー」が出る。
+           チェックボックスの ON/OFF を、CSSで読み取って開閉する（JavaScriptなし） -->
+      <input type="checkbox" id="menu-toggle" class="menu-check" aria-label="メニューを開く・閉じる">
+      <label for="menu-toggle" class="menu-btn">メニュー</label>
+      <nav>
+        <ul>
+          <li><a href="#features">3つの寄り道</a></li>
+          <li><a href="#about">このサイトについて</a></li>
+          <li><a href="#howto">寄り道のしかた</a></li>
+          <li><a href="recommend.html">今月のおすすめ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ② 最初の画面（ファーストビュー）：何のサイトか・だれ向けか・してほしい行動 -->
+    <section class="hero">
+      <div class="inner">
+        <p class="label">映画・音楽・カフェ</p>
+        <h1>次の休日は、<br>ちょっと寄り道しよう。</h1>
+        <p>「今度の休み、何をしよう」と迷っている大学生へ。ひとりでも楽しめる、映画・音楽・カフェの過ごし方を紹介します。</p>
+        <a class="btn" href="recommend.html">今月のおすすめを見る</a>
+      </div>
+    </section>
+
+    <!-- ③ 伝えたいこと（3つ） -->
+    <section class="features" id="features">
+      <div class="inner">
+        <h2>3つの寄り道</h2>
+        <div class="cards">
+          <article class="card">
+            <p class="num">01</p>
+            <h3>映画館で、2時間だけ集中する</h3>
+            <p>スマホの電源を切って、暗い部屋で1本を観る。それだけで、頭の中が静かになります。</p>
+          </article>
+          <article class="card">
+            <p class="num">02</p>
+            <h3>アルバムを、通して聴く</h3>
+            <p>1曲ずつではなく、最初から最後まで。作った人が並べた順番で聴くと、違う景色が見えます。</p>
+          </article>
+          <article class="card">
+            <p class="num">03</p>
+            <h3>カフェで、余韻を味わう</h3>
+            <p>観たばかりの1本を、コーヒーを飲みながら思い返す。感想をメモするのも、おすすめです。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 写真：すべて自分で撮ったもの。alt（代わりの文章）で、何の写真かを説明する -->
+    <section class="gallery" id="photos">
+      <div class="inner">
+        <h2>最近の寄り道</h2>
+        <div class="photos">
+          <figure>
+            <img src="images/music.jpg" alt="夜の駐車場に停まった、ドームツアーの機材を運ぶ茶色いトラック" width="1200" height="900">
+            <figcaption>音楽：ライブ会場の外で見つけた、ツアートラック</figcaption>
+          </figure>
+          <figure>
+            <img src="images/garden.jpg" alt="古い日本家屋の、すだれと障子。奥に、灯りのついた廊下が見える" width="1240" height="780">
+            <figcaption>寄り道：すだれと障子の、古い町家のお店</figcaption>
+          </figure>
+          <figure>
+            <img src="images/cafe.jpg" alt="天井が高く、中央にヤシの木がある、木のテーブルのカフェ" width="1200" height="900">
+            <figcaption>カフェ：天井が高くて、長居しやすい店</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ④ 紹介・背景 -->
+    <section class="story" id="about">
+      <div class="inner">
+        <h2>このサイトについて</h2>
+        <p>「よりみち手帖」は、映像づくりが好きな大学4年生が、休日の過ごし方を書きとめているサイトです。</p>
+        <p>予定のない休日は、気づくとスマホを見て終わってしまいます。それがもったいなくて、映画と音楽とカフェを、ひとつの流れで楽しむようになりました。</p>
+        <p>お金も、時間も、たくさんはいりません。同じように「何をしよう」と迷っている人の、きっかけになればうれしいです。</p>
+      </div>
+    </section>
+
+    <!-- ⑤ 情報・行動 -->
+    <section class="info" id="howto">
+      <div class="inner">
+        <h2>寄り道のしかた</h2>
+        <dl>
+          <dt>かかる時間</dt><dd>半日あれば、十分です</dd>
+          <dt>順番</dt><dd>映画 → カフェ → 帰り道に音楽</dd>
+          <dt>持ちもの</dt><dd>イヤホンと、メモ帳</dd>
+          <dt>更新</dt><dd>月に1回、おすすめを入れ替えます</dd>
+        </dl>
+        <a class="btn" href="recommend.html">今月のおすすめを見る</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ⑥ フッター -->
+  <footer>
+    <div class="inner">
+      <p>© 2026 よりみち手帖</p>
+    </div>
+  </footer>
+</body>
+</html>

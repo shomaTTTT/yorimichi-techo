@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>今月のおすすめ｜よりみち手帖</title>
+  <!-- トップページと同じフォント・同じ style.css を使う（見た目をそろえる＝反復） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html">よりみち手帖</a>
+      <input type="checkbox" id="menu-toggle" class="menu-check" aria-label="メニューを開く・閉じる">
+      <label for="menu-toggle" class="menu-btn">メニュー</label>
+      <nav>
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="#movie">映画</a></li>
+          <li><a href="#music">音楽</a></li>
+          <li><a href="#cafe">カフェ</a></li>
+          <!-- aria-current="page"：いま見ているページの印。CSSで下線を付けている -->
+          <li><a href="recommend.html" aria-current="page">今月のおすすめ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-sub">
+      <div class="inner">
+        <p class="label">2026年11月</p>
+        <h1>今月のおすすめ</h1>
+        <p>秋の夜長に合う、静かな寄り道を選びました。気になるものを、1つだけ試してみてください。</p>
+      </div>
+    </section>
+
+    <!-- ★下の内容は仮の文章。自分の好きな作品名・お店の特徴に書き換える -->
+    <section class="picks" id="movie">
+      <div class="inner">
+        <h2>映画</h2>
+        <ul class="pick-list">
+          <li>
+            <h3>会話が少ない、静かな1本</h3>
+            <p>説明が少ない映画は、画面をよく見るようになります。雨の日の午後に向いています。</p>
+          </li>
+          <li>
+            <h3>90分前後の、短めの1本</h3>
+            <p>映画に慣れていない人は、まず短い作品から。授業のあとでも、観に行けます。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="picks" id="music">
+      <div class="inner">
+        <h2>音楽</h2>
+        <ul class="pick-list">
+          <li>
+            <h3>観た映画の、サウンドトラック</h3>
+            <p>帰り道に聴くと、場面がもう一度よみがえります。歌のない曲は、勉強中にも合います。</p>
+          </li>
+          <li>
+            <h3>40分くらいの、アルバム1枚</h3>
+            <p>通学の片道で聴き終わる長さです。シャッフルをやめて、1曲目から順に聴きます。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="picks" id="cafe">
+      <div class="inner">
+        <h2>カフェ</h2>
+        <ul class="pick-list">
+          <li>
+            <h3>映画館から、歩いて行ける店</h3>
+            <p>余韻が残っているうちに、座れることが大事です。先に、地図で探しておきます。</p>
+          </li>
+          <li>
+            <h3>ひとり席がある、静かな店</h3>
+            <p>カウンターや窓ぎわの席があると、長居しやすく、メモも書きやすいです。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="back">
+      <div class="inner">
+        <a class="btn" href="index.html">トップページへ戻る</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <p>© 2026 よりみち手帖</p>
+    </div>
+  </footer>
+</body>
+</html>
