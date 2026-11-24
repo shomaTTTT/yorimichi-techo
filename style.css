@@ -148,8 +148,9 @@ a:focus-visible, .menu-check:focus-visible + .menu-btn {
 /* 見出しのすぐ下の、短い説明文 */
 .lead { max-width: 36em; margin-bottom: var(--s3); }
 
-/* カードを、横に3つ並べる */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+/* カードを、横に並べる。1枚が 220px より細くなるときは、自動で列を減らす（3列 → 2列）。
+   前は「必ず3列」だったので、タブレットくらいの幅で、カードが細くなりすぎていた */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s3); }
 /* カード1枚：少し濃い背景、角を丸く、上に紺色の線 */
 .card {
   background-color: var(--base-sub);
@@ -168,7 +169,7 @@ a:focus-visible, .menu-check:focus-visible + .menu-btn {
 /* 写真のセクションの余白と、見出し */
 .gallery { padding-bottom: var(--s5); }
 .gallery h2 { font-size: 1.6rem; color: var(--main); margin-bottom: var(--s3); }
-.photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+.photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s3); }   /* カードと同じ並べ方（反復） */
 .photos figure { overflow: hidden; border-radius: 8px; background-color: var(--base-sub); }   /* overflow: hidden で、拡大した写真が枠からはみ出さない */
 .photos img {
   display: block;
