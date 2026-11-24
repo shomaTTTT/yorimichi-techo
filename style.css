@@ -60,7 +60,9 @@ a:focus-visible, .menu-check:focus-visible + .menu-btn {
 }
 
 /* ---- 3. 中身の幅：最大960pxで、中央に ---- */
+/* 中身を入れる箱：広い画面でも、960pxより広がらず、左右の真ん中に置く */
 .inner { max-width: 960px; margin: 0 auto; }
+/* 画面の端に、文字がくっつかないように、左右に余白を入れる */
 .site-header, main > section, footer { padding-left: var(--s3); padding-right: var(--s3); }
 
 /* ---- 4. ヘッダー ---- */
@@ -73,9 +75,13 @@ a:focus-visible, .menu-check:focus-visible + .menu-btn {
   top: 0;
   z-index: 10;
 }
+/* ロゴを左、メニューを右に、横に並べる。入りきらないときは、折り返す */
 .site-header .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s3); }
+/* ロゴ：サイトの名前。紺色で、字の間を少し広げる */
 .logo { color: var(--main); font-size: 1.4rem; text-decoration: none; letter-spacing: .08em; }
+/* メニューの項目を、横に並べる（「・」の印は消す） */
 .site-header nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
+/* メニューの文字：ふだんは下線なし */
 .site-header nav a {
   color: var(--text);
   text-decoration: none;
@@ -83,6 +89,7 @@ a:focus-visible, .menu-check:focus-visible + .menu-btn {
   border-bottom: 2px solid transparent;   /* 先に透明の線を引いておくと、hoverで文字が動かない */
   transition: color .2s, border-color .2s;
 }
+/* マウスを乗せたとき・いま見ているページは、紺色にして下線を出す */
 .site-header nav a:hover,
 .site-header nav a[aria-current="page"] { color: var(--main); border-bottom-color: var(--main); }
 
@@ -98,8 +105,10 @@ a:focus-visible, .menu-check:focus-visible + .menu-btn {
   padding-top: var(--s5);
   padding-bottom: var(--s5);
 }
+/* 見出しの上の、小さな分類の文字 */
 .hero .label { font-size: .85rem; letter-spacing: .2em; margin-bottom: var(--s1); }
 .hero h1 { font-size: 2.4rem; margin-bottom: var(--s2); }   /* いちばん大きい文字＝最初に見てほしいもの */
+/* 説明の文章：1行が長くなりすぎない幅にする */
 .hero p { max-width: 32em; margin-bottom: var(--s3); }
 
 /* ボタン：アクセント色は、ここだけ。文字は濃い色（明るい色の上の白い文字は読みにくいため） */
@@ -113,6 +122,7 @@ a:focus-visible, .menu-check:focus-visible + .menu-btn {
   text-decoration: none;
   transition: transform .2s, box-shadow .2s, filter .2s;
 }
+/* ボタンにマウスを乗せたとき：少し明るくして、浮かせる */
 .btn:hover {
   filter: brightness(1.08);
   transform: translateY(-2px);                     /* 少し浮く */
@@ -125,11 +135,15 @@ a:focus-visible, .menu-check:focus-visible + .menu-btn {
 .hero.hero-sub p { margin-bottom: 0; }
 
 /* ---- 6. 各セクション ---- */
+/* セクションの上下の余白と、見出しの大きさ・色を、全部そろえる（反復） */
 .features, .story, .info, .picks { padding-top: var(--s5); padding-bottom: var(--s5); }
 .features h2, .story h2, .info h2, .picks h2 { font-size: 1.6rem; color: var(--main); margin-bottom: var(--s3); }
+/* 見出しのすぐ下の、短い説明文 */
 .lead { max-width: 36em; margin-bottom: var(--s3); }
 
+/* カードを、横に3つ並べる */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+/* カード1枚：少し濃い背景、角を丸く、上に紺色の線 */
 .card {
   background-color: var(--base-sub);
   border-radius: 8px;
@@ -139,10 +153,12 @@ a:focus-visible, .menu-check:focus-visible + .menu-btn {
 }
 /* マウスを乗せると、カードが少し浮く */
 .card:hover { transform: translateY(-6px); box-shadow: 0 10px 20px rgba(31, 58, 95, .18); }
+/* カードの番号（01・02・03）と、カードの見出し */
 .card .num { font-size: .85rem; letter-spacing: .15em; color: var(--main); }
 .card h3 { font-size: 1.2rem; color: var(--main); margin-bottom: var(--s1); }
 
 /* 写真（自分で撮ったもの）：3枚を横に並べる。形は、横4：縦3にそろえる（反復） */
+/* 写真のセクションの余白と、見出し */
 .gallery { padding-bottom: var(--s5); }
 .gallery h2 { font-size: 1.6rem; color: var(--main); margin-bottom: var(--s3); }
 .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
@@ -155,23 +171,29 @@ a:focus-visible, .menu-check:focus-visible + .menu-btn {
   transition: transform .4s;
 }
 .photos figure:hover img { transform: scale(1.06); }   /* マウスを乗せると、写真が少し大きくなる */
+/* 写真の下の、説明の文字 */
 .photos figcaption { font-size: .9rem; padding: var(--s1) var(--s2) var(--s2); }
 
+/* 「このサイトについて」：背景の色を変えて、区切りを分かりやすくする */
 .story { background-color: var(--base-sub); }
 .story p { max-width: 36em; margin-bottom: var(--s2); }   /* 1行を約35文字までにして、読みやすく */
 .story p:last-child { margin-bottom: 0; }
 
+/* 「寄り道のしかた」の表：左に項目名、右に内容を並べる */
 .info dl { display: grid; grid-template-columns: 7em 1fr; gap: var(--s1) var(--s2); margin-bottom: var(--s3); max-width: 36em; }
 .info dt { font-weight: 700; color: var(--main); }
 
 /* 2ページ目：おすすめの一覧 */
 .picks:nth-of-type(odd) { background-color: var(--base-sub); }
+/* おすすめを、2列に並べる。1つずつ、左に紺色の線が付いた箱にする */
 .pick-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s3); }
 .pick-list li { background-color: var(--base); border-left: 4px solid var(--main); border-radius: 0 8px 8px 0; padding: var(--s2) var(--s3); }
 .picks:nth-of-type(even) .pick-list li { background-color: var(--base-sub); }
 .pick-list h3 { font-size: 1.15rem; color: var(--main); margin-bottom: var(--s1); }
+/* 「トップページへ戻る」ボタンを、真ん中に置く */
 .back { padding-top: var(--s4); padding-bottom: var(--s5); text-align: center; }
 
+/* フッター：濃い背景に、明るい小さな文字 */
 footer { background-color: var(--text); color: var(--base); font-size: .85rem; padding-top: var(--s3); padding-bottom: var(--s3); }
 footer a { color: var(--base); }
 
