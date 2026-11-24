@@ -335,3 +335,30 @@ button.btn { border: 0; font-family: inherit; font-size: 1rem; cursor: pointer; 
   .contact { padding-top: var(--s4); padding-bottom: var(--s4); }
   .contact h2 { font-size: 1.4rem; }
 }
+
+/* ---- フォームの入力チェック（contact.js）で使う見た目 ---- */
+
+/* エラーの文：欄のすぐ下に、赤い文字で出す。文が空のときは、場所を取らない */
+.error { color: var(--error); font-size: .95rem; font-weight: 700; margin-top: var(--s1); }
+.error:empty { display: none; }
+.field-check .error { flex-basis: 100%; margin-top: 0; }   /* チェックの欄では、エラーを次の行に出す */
+
+/* JavaScript が「間違い」の印（aria-invalid="true"）を付けた欄：枠を赤くする */
+.form [aria-invalid="true"] { border-color: var(--error); }
+.form input[type="checkbox"][aria-invalid="true"] { outline: 2px solid var(--error); outline-offset: 2px; }
+
+/* 確認の表示：少し濃い背景の箱。左に紺色の線（おすすめの一覧と、同じ形＝反復） */
+.confirm {
+  max-width: 36em;
+  margin-top: var(--s4);
+  padding: var(--s3);
+  background-color: var(--base-sub);
+  border-left: 4px solid var(--main);
+  border-radius: 0 8px 8px 0;
+}
+.confirm h3 { font-size: 1.2rem; color: var(--main); margin-bottom: var(--s1); }
+.confirm p { margin-bottom: var(--s2); }
+.confirm dt { font-weight: 700; color: var(--main); }
+.confirm dd { margin-bottom: var(--s2); overflow-wrap: anywhere; white-space: pre-wrap; }   /* 長い文字や改行も、はみ出さずに表示する */
+.confirm dd:last-child { margin-bottom: 0; }
+.confirm:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }

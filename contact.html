@@ -41,18 +41,20 @@
         <h2>おたよりフォーム</h2>
         <p class="lead">このフォームは、授業の練習用です。ボタンを押しても、入力した内容は、どこにも送信されません。</p>
 
-        <!-- action は書かない（送信先が、まだないため）。
+        <!-- action は書かない（送信先が、まだないため）。novalidate は、contact.js の中で付けている。
              ラベル（label）の for と、入力欄の id を、同じ名前にして、結びつけている -->
         <form id="contact-form" class="form">
           <div class="field">
             <label for="name">お名前（ニックネームでも） <span class="req">必須</span></label>
-            <input type="text" id="name" name="name" required autocomplete="name">
+            <input type="text" id="name" name="name" required autocomplete="name" aria-describedby="name-error">
+            <p class="error" id="name-error" aria-live="polite"></p>
           </div>
 
           <div class="field">
             <label for="email">メールアドレス <span class="req">必須</span></label>
             <!-- type="email"：メールの形かを、ブラウザが確かめる。スマホでは、@ のあるキーボードになる -->
-            <input type="email" id="email" name="email" required autocomplete="email">
+            <input type="email" id="email" name="email" required autocomplete="email" aria-describedby="email-error">
+            <p class="error" id="email-error" aria-live="polite"></p>
           </div>
 
           <div class="field">
@@ -66,16 +68,26 @@
 
           <div class="field">
             <label for="message">お問い合わせの内容（10文字以上・500文字まで） <span class="req">必須</span></label>
-            <textarea id="message" name="message" rows="6" required minlength="10" maxlength="500" autocomplete="off"></textarea>
+            <textarea id="message" name="message" rows="6" required minlength="10" maxlength="500" autocomplete="off" aria-describedby="message-error"></textarea>
+            <p class="error" id="message-error" aria-live="polite"></p>
           </div>
 
           <div class="field field-check">
-            <input type="checkbox" id="agree" name="agree" required>
+            <input type="checkbox" id="agree" name="agree" required aria-describedby="agree-error">
             <label for="agree">入力した内容が、このページに表示されることに、同意します <span class="req">必須</span></label>
+            <p class="error" id="agree-error" aria-live="polite"></p>
           </div>
 
           <button type="submit" class="btn">確認する</button>
         </form>
+
+        <!-- 確認の表示：全部の欄が正しいときだけ、JavaScript（contact.js）が、ここに入力内容を出す。
+             hidden＝ふだんは隠す。tabindex="-1"＝JavaScriptから、ここへ移動できるようにする -->
+        <div id="confirm" class="confirm" tabindex="-1" hidden>
+          <h3>入力内容の確認</h3>
+          <p>次の内容で、受け付けました（練習用のため、実際には、送信していません）。</p>
+          <dl id="confirm-list"></dl>
+        </div>
       </div>
     </section>
   </main>
@@ -91,5 +103,8 @@
       <p>© 2026 よりみち手帖</p>
     </div>
   </footer>
+
+  <!-- JavaScript は、一番下で読み込む（先に、画面の部品ができてから、動かすため） -->
+  <script src="contact.js"></script>
 </body>
 </html>
