@@ -362,3 +362,21 @@ button.btn { border: 0; font-family: inherit; font-size: 1rem; cursor: pointer; 
 .confirm dd { margin-bottom: var(--s2); overflow-wrap: anywhere; white-space: pre-wrap; }   /* 長い文字や改行も、はみ出さずに表示する */
 .confirm dd:last-child { margin-bottom: 0; }
 .confirm:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
+
+/* ============================================================
+   9. 動き：スクロールで、ふわっと表示（第10回・motion.js と組み合わせる）
+   目的：カードと写真が画面に入ったことに、気づいてもらう（見る順番を助ける）
+   動かす性質は、opacity（透明度）と transform（位置）だけ。時間は 0.6秒
+   ============================================================ */
+
+/* 最初に隠すのは、html に js クラスが付いたとき（＝JavaScript が動いているとき）だけ */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(20px);                        /* 20px 下から */
+  transition: opacity .6s ease, transform .6s ease;
+}
+/* 画面に入って、is-visible クラスが付いたら、元の位置に、表示する */
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
