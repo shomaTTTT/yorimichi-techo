@@ -380,3 +380,10 @@ button.btn { border: 0; font-family: inherit; font-size: 1rem; cursor: pointer; 
   opacity: 1;
   transform: none;
 }
+
+/* 「動きを減らす」設定のとき：ふわっと表示する動きを止めて、最初から表示する。
+   （motion.js でも、この設定のときは、js クラスを付けないようにしている。CSSでも、念のため止める）
+   ボタン・カード・メニュー・写真のホバーの動きと、なめらかなスクロールは、上の「動きが苦手な人の設定」で、止めてある */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal, .js .reveal.is-visible { opacity: 1; transform: none; transition: none; }
+}
