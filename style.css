@@ -53,10 +53,17 @@ h1, h2, h3, .logo {
 
 img { max-width: 100%; height: auto; }   /* 画像が、はみ出さないように */
 
-/* キーボード（Tabキー）で選んだときに、枠を出す */
+/* キーボード（Tabキー）で選んだときに、枠を出す。
+   枠の色は、背景と、はっきり区別できる色にする。
+   明るい背景（クリーム色）の上 → 紺（--main）。差は 10.7 : 1
+   （前は琥珀色で、クリーム色との差が 2.1 : 1 しかなく、見えにくかった） */
 a:focus-visible, .menu-check:focus-visible + .menu-btn {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--main);
   outline-offset: 3px;
+}
+/* 暗い背景（最初の画面・フッター）の上 → 琥珀色（--accent）。紺の上では、紺の枠が見えないため */
+.hero a:focus-visible, footer a:focus-visible {
+  outline-color: var(--accent);
 }
 
 /* ---- 3. 中身の幅：最大960pxで、中央に ---- */
