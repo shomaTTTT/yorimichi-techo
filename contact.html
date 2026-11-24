@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ｜よりみち手帖</title>
+  <!-- トップページと同じフォント・同じ style.css を使う（見た目をそろえる＝反復） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html">よりみち手帖</a>
+      <input type="checkbox" id="menu-toggle" class="menu-check" aria-label="メニューを開く・閉じる">
+      <label for="menu-toggle" class="menu-btn">メニュー</label>
+      <nav>
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="recommend.html">今月のおすすめ</a></li>
+          <!-- aria-current="page"：いま見ているページの印。CSSで下線を付けている -->
+          <li><a href="contact.html" aria-current="page">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-sub">
+      <div class="inner">
+        <p class="label">おたより</p>
+        <h1>お問い合わせ</h1>
+        <p>おすすめの寄り道や、サイトの感想を、聞かせてください。</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="inner">
+        <h2>おたよりフォーム</h2>
+        <p class="lead">このフォームは、授業の練習用です。ボタンを押しても、入力した内容は、どこにも送信されません。</p>
+
+        <!-- action は書かない（送信先が、まだないため）。
+             ラベル（label）の for と、入力欄の id を、同じ名前にして、結びつけている -->
+        <form id="contact-form" class="form">
+          <div class="field">
+            <label for="name">お名前（ニックネームでも） <span class="req">必須</span></label>
+            <input type="text" id="name" name="name" required autocomplete="name">
+          </div>
+
+          <div class="field">
+            <label for="email">メールアドレス <span class="req">必須</span></label>
+            <!-- type="email"：メールの形かを、ブラウザが確かめる。スマホでは、@ のあるキーボードになる -->
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </div>
+
+          <div class="field">
+            <label for="topic">ご用件</label>
+            <select id="topic" name="topic" autocomplete="off">
+              <option value="おすすめの寄り道を教えたい">おすすめの寄り道を教えたい</option>
+              <option value="サイトの感想">サイトの感想</option>
+              <option value="その他">その他</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">お問い合わせの内容（10文字以上・500文字まで） <span class="req">必須</span></label>
+            <textarea id="message" name="message" rows="6" required minlength="10" maxlength="500" autocomplete="off"></textarea>
+          </div>
+
+          <div class="field field-check">
+            <input type="checkbox" id="agree" name="agree" required>
+            <label for="agree">入力した内容が、このページに表示されることに、同意します <span class="req">必須</span></label>
+          </div>
+
+          <button type="submit" class="btn">確認する</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <!-- サイト内のリンク：ページの一番下まで読んだ人が、上に戻らずに、次のページへ行ける -->
+      <ul class="footer-nav">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="recommend.html">今月のおすすめ</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+      </ul>
+      <p>© 2026 よりみち手帖</p>
+    </div>
+  </footer>
+</body>
+</html>
