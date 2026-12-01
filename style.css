@@ -414,3 +414,7 @@ main { scroll-margin-top: 5rem; }
 /* 押す部分の高さ：指で押しやすいように、44pxくらいにする（前は、フッターのリンクが約24pxだった） */
 .logo { display: inline-block; padding: .3rem 0; }
 .footer-nav a { display: inline-block; padding: .6rem 0; }
+
+/* フッターの「いま見ているページ」：読み上げソフトには aria-current で伝え、
+   見た目は、太字にして下線を消す（色だけで区別しない） */
+.footer-nav a[aria-current="page"] { font-weight: 700; text-decoration: none; }
