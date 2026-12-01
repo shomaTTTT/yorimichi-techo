@@ -388,3 +388,24 @@ button.btn { border: 0; font-family: inherit; font-size: 1rem; cursor: pointer; 
 @media (prefers-reduced-motion: reduce) {
   .js .reveal, .js .reveal.is-visible { opacity: 1; transform: none; transition: none; }
 }
+
+/* ============================================================
+   10. アクセシビリティの追加（第11回）
+   ============================================================ */
+
+/* 「本文へ移動」：ふだんは、画面の上の外に隠す。Tabキーで選ばれたときだけ、左上に出す。
+   メニューを毎回たどらなくても、本文まで飛べる */
+.skip-link {
+  position: absolute;
+  left: var(--s2);
+  top: -5rem;
+  z-index: 20;                 /* 上に固定したヘッダーより、手前に出す */
+  background-color: var(--main);
+  color: var(--base);
+  font-weight: 700;
+  padding: var(--s1) var(--s2);
+  border-radius: 0 0 6px 6px;
+}
+.skip-link:focus { top: 0; }
+/* 飛んだ先が、上に固定したヘッダーの下に隠れないように、少し手前で止める */
+main { scroll-margin-top: 5rem; }
