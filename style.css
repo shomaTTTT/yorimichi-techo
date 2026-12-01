@@ -92,7 +92,8 @@ a:focus-visible, .menu-check:focus-visible + .menu-btn {
 .site-header nav a {
   color: var(--text);
   text-decoration: none;
-  padding-bottom: 2px;
+  display: inline-block;
+  padding: .5rem 0;   /* 押す部分の高さを、44pxくらいにする（指で押しやすく） */
   border-bottom: 2px solid transparent;   /* 先に透明の線を引いておくと、hoverで文字が動かない */
   transition: color .2s, border-color .2s;
 }
@@ -409,3 +410,7 @@ button.btn { border: 0; font-family: inherit; font-size: 1rem; cursor: pointer; 
 .skip-link:focus { top: 0; }
 /* 飛んだ先が、上に固定したヘッダーの下に隠れないように、少し手前で止める */
 main { scroll-margin-top: 5rem; }
+
+/* 押す部分の高さ：指で押しやすいように、44pxくらいにする（前は、フッターのリンクが約24pxだった） */
+.logo { display: inline-block; padding: .3rem 0; }
+.footer-nav a { display: inline-block; padding: .6rem 0; }
