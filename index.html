@@ -69,21 +69,23 @@
       </div>
     </section>
 
-    <!-- 写真：すべて自分で撮ったもの。alt（代わりの文章）で、何の写真かを説明する -->
+    <!-- 写真：すべて自分で撮ったもの。alt（代わりの文章）で、何の写真かを説明する。
+         width・height は、画像の実際の大きさ（読み込み中に、画面がずれない）。
+         最初の画面より下にあるので、loading="lazy"（近づくまで、読み込まない） -->
     <section class="gallery" id="photos">
       <div class="inner">
         <h2>最近の寄り道</h2>
         <div class="photos reveal">
           <figure>
-            <img src="images/music.jpg" alt="夜の駐車場に停まった、ドームツアーの機材を運ぶ茶色いトラック" width="1200" height="900">
+            <img src="images/music.jpg" alt="夜の駐車場に停まった、ドームツアーの機材を運ぶ茶色いトラック" width="1000" height="750" loading="lazy">
             <figcaption>音楽：ライブ会場の外で見つけた、ツアートラック</figcaption>
           </figure>
           <figure>
-            <img src="images/garden.jpg" alt="古い日本家屋の、すだれと障子。奥に、灯りのついた廊下が見える" width="1240" height="780">
+            <img src="images/garden.jpg" alt="古い日本家屋の、すだれと障子。奥に、灯りのついた廊下が見える" width="1000" height="629" loading="lazy">
             <figcaption>寄り道：すだれと障子の、古い町家のお店</figcaption>
           </figure>
           <figure>
-            <img src="images/cafe.jpg" alt="天井が高く、中央にヤシの木がある、木のテーブルのカフェ" width="1200" height="900">
+            <img src="images/cafe.jpg" alt="天井が高く、中央にヤシの木がある、木のテーブルのカフェ" width="1000" height="750" loading="lazy">
             <figcaption>カフェ：天井が高くて、長居しやすい店</figcaption>
           </figure>
         </div>
